@@ -4,18 +4,20 @@ import java.util.Scanner;
 
 public class PrescriptionList {
     private static boolean comesBefore(Prescription pr1, Prescription pr2){
-        if (pr1 != null) {
+        if (pr1 != null && pr2 != null) {
             return pr1.getDateOfIssue().before(pr2.getDateOfIssue());
         }
         else return false;
     }
 
     public PrescriptionList(){head = null;}
+
     public void add(Prescription pr){
         ListRecord newRecord = new ListRecord(pr);
         if (head == null){
             head = newRecord;
         }
+        //Makes the prescription that you're adding the new head node. LIST IS FROM EARLIEST PRESCRIBED TO LATEST PRESCRIBED
         else if (PrescriptionList.comesBefore(newRecord.data, head.data)){
             newRecord.next = head;
             head = newRecord;
@@ -54,6 +56,7 @@ public class PrescriptionList {
     }
     private ListRecord head;
 
+    //Imports prescriptions from a csv file
     public static Boolean importPrescriptionsFromFile(String FileName, PatientList pList){
         boolean result = true;
         File file = new File(FileName);

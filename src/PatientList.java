@@ -6,12 +6,12 @@ import java.io.IOException;
 
 public class PatientList {
 
+    //PatientList uses tree data structure
     private Tree patientTree;
 
 
     public PatientList() {patientTree = new Tree();}
     private int patientCount = 0;
-    // adds a patient to the database. Returns True if this succeeds, false otherwise.
 
     public int getPatientCount(){
         init();
@@ -26,7 +26,8 @@ public class PatientList {
         patientTree.add(pat);
     };
 
-    private Patient binary_Search( Patient [] array, PatientIdentity identity_to_find ) {
+    //old code for when code was using array to store patients
+   /* private Patient binary_Search( Patient [] array, PatientIdentity identity_to_find ) {
         int upper = patientCount-1;
         int lower = 0;
         int mid = 0;
@@ -44,7 +45,9 @@ public class PatientList {
         return null;
     }
 
-    private boolean add_ordered (Patient [] patientArray, Patient pat){
+    //old code for when code was using array to store patients
+*/
+   /* private boolean add_ordered (Patient [] patientArray, Patient pat){
         if (patientCount < patientArray.length) {
             int current_index = patientCount;
             while (current_index > 0 && pat.getIdentity().isLessThan(patientArray[current_index-1].getIdentity())) {
@@ -58,17 +61,19 @@ public class PatientList {
         }
         return false;
     }
-
+*/
 
     // returns Patient matching the given identity, null if not found.
     public Patient find(PatientIdentity id) {
         return patientTree.find(id);
     }
 
+    //Calls init method from within tree class
     public void init(){
         patientTree.init();
     }
 
+    //Calls next method from within tree class
     public Patient next(){
         return patientTree.next();
     }
@@ -109,6 +114,4 @@ public class PatientList {
         }
         return result;
     }
-
-
 }

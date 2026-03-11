@@ -122,7 +122,7 @@ class NameTest {
 
     @org.junit.jupiter.api.Test
     void notmatch3() {
-        Name nm1 = new Name("Ventura", "Jessica");
+        Name nm1 = new Name("Sanchez", "Jessica");
         Name nm2 = new Name("Segura", "Joshua");
         assertFalse(nm1.match(nm2));
     }
@@ -347,7 +347,7 @@ class NameTest {
     @org.junit.jupiter.api.Test
     void isNotLessThan5() {
         Name nm1 = new Name("Segura", "Joshua");
-        Name nm2 = new Name ("Segura", "Brianna");
+        Name nm2 = new Name ("Segura", "Carlos");
         assertFalse(nm1.isLessThan(nm2));
     }
 

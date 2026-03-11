@@ -7,7 +7,6 @@ public class Stack <T> {
         stackPointer++;
     }
 
-    @SuppressWarnings("unchecked")
     public T pop(){
         if (stackPointer == 0){
             return null;

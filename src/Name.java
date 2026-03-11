@@ -9,7 +9,9 @@ public class Name {
 
     public String toString(){return lastName + "," + firstName;}
 
-    public String fullName(){
+    //Different reason for methods. This is meant to be used for comparing names.
+    private String fullName(){
+        //This part of the code is meant to handle a last name of jr or III. Ex. John Doe Jr.
         String lastNameParts [] = lastName.split(" ");
         String tmpLastName ="";
         for (int i = 0; i<lastNameParts.length; i++){

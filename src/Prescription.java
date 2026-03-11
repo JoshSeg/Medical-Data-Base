@@ -21,6 +21,7 @@ public class Prescription {
 
     public String getPrescriber(){return Prescriber;}
 
+    //Makes prescription from a csv file
     public static Prescription makePrescription(String patientCSV){
         Prescription newPrescription = null;
         try {

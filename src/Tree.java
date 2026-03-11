@@ -74,6 +74,7 @@ public class Tree {
         }
     }
 
+    //Finds left most node (Aka, least value node)
     private void findLeftMost(TreeNode startingNode, Stack<TreeNode> stack){
         TreeNode current = startingNode;
         while(current != null){
@@ -82,6 +83,7 @@ public class Tree {
         }
     }
 
+    //Restarts iterator
     public void init(){
         stack.empty();
         findLeftMost(root, stack);

@@ -14,6 +14,7 @@ public class PatientIdentity {
     public String toString(){return "name: " + name.toString() + " dob: " +dateOfBirth.toString();}
 
     public boolean match(PatientIdentity other){
+        //Matches date of birth first. Then names if date of birth matches.
         if (dateOfBirth.equals(other.getDateOfBirth())){
             return(name.match(other.getName()));
         }
@@ -30,6 +31,7 @@ public class PatientIdentity {
             return false;
         }
         else
+            //if names match then check for date of birth
             return (dateOfBirth.before(other.getDateOfBirth()));
     }
 }

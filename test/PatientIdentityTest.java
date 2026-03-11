@@ -18,9 +18,9 @@ class PatientIdentityTest {
     @org.junit.jupiter.api.Test
     void Match2() {
         Name nm1 = new Name("ventura", "Jessica");
-        Date dateOfBirth1 = new Date(2008,10,24 );
+        Date dateOfBirth1 = new Date(2008,05,17 );
         Name nm2 = new Name("Ventura", "Jessica");
-        Date dateOfBirth2 = new Date(2008,10,24 );
+        Date dateOfBirth2 = new Date(2008,05,17 );
         PatientIdentity pt1 = new PatientIdentity(nm1, dateOfBirth1);
         PatientIdentity pt2 = new PatientIdentity(nm2, dateOfBirth2);
         assertTrue(pt1.match(pt2));
